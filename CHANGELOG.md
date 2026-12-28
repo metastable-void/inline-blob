@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026-12-28)
 
 - Embed files through native archives on selected ELF, Mach-O, and COFF targets.
   The public crate supports `no_std` and still exports `blob!`.
