@@ -1,0 +1,32 @@
+name: CI
+on: [push, pull_request]
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        rust: [stable]
+        include:
+          - os: ubuntu-latest
+            rust: 1.89.0
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install ${{ matrix.rust }} --profile minimal
+      - run: rustup default ${{ matrix.rust }}
+      - run: cargo test --workspace
+      - if: runner.os == 'Linux'
+        run: |
+          rustup target add x86_64-unknown-linux-musl
+          INLINE_BLOB_TARGET=x86_64-unknown-linux-musl cargo test --workspace --release
+      - if: runner.os == 'Linux' && matrix.rust == 'stable'
+        run: |
+          rustup component add rustfmt clippy
+          rustup target add aarch64-unknown-none aarch64-unknown-linux-musl
+          cargo test --test targets -- --ignored
+          cargo fmt --all -- --check
+          cargo clippy --workspace --all-targets -- -D warnings
+          cargo doc --workspace --no-deps
+          cargo package --workspace
+          cargo test --test downstream packaged -- --ignored

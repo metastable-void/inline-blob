@@ -1,0 +1,20 @@
+[package]
+name = "inline-blob-macros"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Procedural macro and streaming ELF, Mach-O, and COFF archive writer for inline-blob"
+
+[lib]
+proc-macro = true
+
+[dependencies]
+object = { version = "0.37.3", default-features = false, features = ["write_core", "elf", "coff", "macho"] }
+proc-macro2 = "1"
+quote = "1"
+sha2 = "0.10.9"
+syn = "2"
+tempfile = "3"

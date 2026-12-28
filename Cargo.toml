@@ -1,15 +1,29 @@
-[package]
-name = "inline-blob"
-version = "0.1.0"
+[workspace]
+members = ["crates/inline-blob-macros"]
+resolver = "3"
+
+[workspace.package]
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.89"
 license = "Apache-2.0 OR MPL-2.0"
 authors = ["metastable-void"]
-readme = "README.md"
 repository = "https://github.com/metastable-void/inline-blob"
-description = "Gigabyte-class BLOB embedding macro for x86_64 ELF"
 
-[lib]
-proc-macro = true
+[package]
+name = "inline-blob"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+readme = "README.md"
+description = "Embed files as static Rust byte arrays using native ELF, Mach-O, or COFF objects to keep large assets out of LLVM"
 
 [dependencies]
+inline-blob-macros = { path = "crates/inline-blob-macros", version = "=0.2.0" }
+
+[dev-dependencies]
+sha2 = "0.10.9"
+tempfile = "3"
